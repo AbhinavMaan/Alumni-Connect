@@ -33,6 +33,40 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            margin-left: -240px;
+            transition: margin-left 0.25s ease;
+        }
+
+        .side-bar.open{
+            margin-left: 0;
+        }
+
+        .nav-left{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .menu-btn{
+            background: #f1f6fb;
+            border: 1px solid #e2eaf2;
+            color: #142b4a;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .menu-btn:hover{
+            background: #e2eaf2;
         }
 
         .container1{
@@ -403,8 +437,11 @@
 
         <header class="nav-bar">
             
-            <div class="search-box">
-                <input type="search" class="search" placeholder="Search message history...">
+            <div class="nav-left">
+                <button class="menu-btn" onclick="toggleSidebar()" title="Toggle Menu">☰</button>
+                <div class="search-box">
+                    <input type="search" class="search" placeholder="Search message history...">
+                </div>
             </div>
 
             <div class="top-icons">
@@ -477,15 +514,17 @@
             if (!currentThread) {
                 currentThread = {
                     contactId: userRegId,
-                    name: "Alumni Relations Office",
-                    role: "University Administration",
-                    avatar: "AO",
-                    history: [
-                        { sender: "them", text: `Hello ${user.name.split(" ")[0]}! Welcome to the Alumni Portal. How can the Alumni Relations Office assist you today?`, time: "10:00 AM" }
-                    ]
+                    name: user.name || "Alumni",
+                    role: `Alumni (${user.company || "University"})`,
+                    avatar: user.avatar || "AL",
+                    history: []
                 };
                 allMessages.push(currentThread);
                 localStorage.setItem("alumni_messages", JSON.stringify(allMessages));
+            } else {
+                currentThread.history = (currentThread.history || []).filter(
+                    msg => msg.sender === "alumni" || msg.sender === "institute"
+                );
             }
 
             renderMessages();
@@ -494,8 +533,17 @@
         function renderMessages() {
             if (!currentThread) return;
             const msgContainer = document.getElementById("messagesContainer");
-            msgContainer.innerHTML = (currentThread.history || []).map(msg => `
-                <div class="message-bubble ${msg.sender === 'me' ? 'outgoing' : 'incoming'}">
+            const validHistory = (currentThread.history || []).filter(
+                msg => msg.sender === "alumni" || msg.sender === "institute"
+            );
+
+            if (validHistory.length === 0) {
+                msgContainer.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 13px; margin: auto;">No messages yet. Send a message to the Alumni Relations Office.</div>`;
+                return;
+            }
+
+            msgContainer.innerHTML = validHistory.map(msg => `
+                <div class="message-bubble ${msg.sender === 'alumni' ? 'outgoing' : 'incoming'}">
                     <div>${msg.text}</div>
                     <div class="message-time">${msg.time}</div>
                 </div>
@@ -511,8 +559,11 @@
             if (!text) return;
 
             const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            currentThread.history = (currentThread.history || []).filter(
+                msg => msg.sender === "alumni" || msg.sender === "institute"
+            );
             currentThread.history.push({
-                sender: "me",
+                sender: "alumni",
                 text: text,
                 time: timeNow
             });
@@ -529,22 +580,6 @@
 
             input.value = "";
             renderMessages();
-
-            // Institutional auto-reply
-            setTimeout(() => {
-                currentThread.history.push({
-                    sender: "them",
-                    text: "The Alumni Relations Office has received your query. A coordinator has logged this and will respond shortly.",
-                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                });
-
-                const updateIdx = allMessages.findIndex(m => m.contactId === currentThread.contactId);
-                if (updateIdx !== -1) {
-                    allMessages[updateIdx] = currentThread;
-                }
-                localStorage.setItem("alumni_messages", JSON.stringify(allMessages));
-                renderMessages();
-            }, 1100);
         }
 
         document.addEventListener("DOMContentLoaded", initAlumniChat);

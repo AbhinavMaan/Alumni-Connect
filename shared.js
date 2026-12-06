@@ -340,49 +340,8 @@ const defaultMentorshipRequests = [
     }
 ];
 
-// Messages strictly between Institute and Alumni
-const defaultMessages = [
-    {
-        contactId: "ALU202001",
-        name: "Aman Verma",
-        role: "Alumni (Google)",
-        avatar: "AV",
-        history: [
-            { sender: "them", text: "Hello Aman, we would love to have you as a guest speaker for the upcoming Tech Conclave.", time: "Yesterday" },
-            { sender: "me", text: "I would be happy to join! Please share the schedule details.", time: "Yesterday" }
-        ]
-    },
-    {
-        contactId: "ALU201902",
-        name: "Priya Nair",
-        role: "Alumni (Microsoft)",
-        avatar: "PN",
-        history: [
-            { sender: "them", text: "Dear Priya, thank you for mentoring our pre-final year students.", time: "2 days ago" },
-            { sender: "me", text: "Glad to help my alma mater! The students have great potential.", time: "2 days ago" }
-        ]
-    },
-    {
-        contactId: "ALU202200",
-        name: "Rahul Sharma",
-        role: "Alumni (Microsoft)",
-        avatar: "RS",
-        history: [
-            { sender: "them", text: "Welcome to the Centralized Alumni Platform! Feel free to reach out to the Alumni Cell for transcripts or campus visits.", time: "10:00 AM" },
-            { sender: "me", text: "Thank you! I will be attending the Alumni Reunion in December.", time: "10:15 AM" },
-            { sender: "them", text: "Wonderful! We look forward to welcoming you back to campus.", time: "10:20 AM" }
-        ]
-    },
-    {
-        contactId: "ALU202204",
-        name: "Sneha Patel",
-        role: "Alumni (Deloitte)",
-        avatar: "SP",
-        history: [
-            { sender: "them", text: "Hi Sneha, please let us know if Deloitte has openings for campus referrals.", time: "3 days ago" }
-        ]
-    }
-];
+// Messages strictly between Institute and Alumni (empty by default; only real sent messages are stored)
+const defaultMessages = [];
 
 const defaultCurrentUser = {
     name: "Rahul Sharma",
@@ -476,6 +435,14 @@ function setupGlobalSearch() {
             }
         });
     });
+}
+
+// Toggle sidebar visibility
+function toggleSidebar() {
+    const sidebar = document.querySelector(".side-bar");
+    if (sidebar) {
+        sidebar.classList.toggle("open");
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

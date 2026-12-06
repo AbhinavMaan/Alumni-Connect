@@ -33,6 +33,40 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            margin-left: -240px;
+            transition: margin-left 0.25s ease;
+        }
+
+        .side-bar.open{
+            margin-left: 0;
+        }
+
+        .nav-left{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .menu-btn{
+            background: #f1f6fb;
+            border: 1px solid #e2eaf2;
+            color: #142b4a;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .menu-btn:hover{
+            background: #e2eaf2;
         }
 
         .container1{
@@ -414,8 +448,11 @@
 
         <header class="nav-bar">
             
-            <div class="search-box">
-                <input type="search" class="search" placeholder="Search student mentees, topics...">
+            <div class="nav-left">
+                <button class="menu-btn" onclick="toggleSidebar()" title="Toggle Menu">☰</button>
+                <div class="search-box">
+                    <input type="search" class="search" placeholder="Search student mentees, topics...">
+                </div>
             </div>
 
             <div class="top-icons">
